@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Intern</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ═══ LANGUAGE PICKER SCREEN ═══ -->
+<div id="screen-lang" class="screen active">
+  <div class="lang-eyebrow">Unity Technologies · Cowork Enablement</div>
+  <svg style="margin-bottom:24px" width="80" height="88" viewBox="0 0 100 110">
+    <rect x="28" y="54" width="44" height="38" rx="12" fill="#FF6B2B"/>
+    <circle cx="50" cy="40" r="22" fill="#FF6B2B"/>
+    <rect x="32" y="27" width="36" height="27" rx="8" fill="#FF8C5A"/>
+    <circle cx="41" cy="38" r="5" fill="white"/><circle cx="59" cy="38" r="5" fill="white"/>
+    <circle cx="42" cy="39" r="2.5" fill="#E05020"/><circle cx="60" cy="39" r="2.5" fill="#E05020"/>
+    <path d="M42 49 Q50 55 58 49" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <line x1="50" y1="18" x2="50" y2="8" stroke="#E05020" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="6" r="5" fill="#FF6B2B"/><circle cx="50" cy="6" r="2.5" fill="#FFBB99"/>
+    <rect x="9" y="60" width="19" height="8" rx="4" fill="#FF6B2B"/>
+    <rect x="72" y="60" width="19" height="8" rx="4" fill="#FF6B2B"/>
+    <rect x="34" y="89" width="13" height="15" rx="5" fill="#E05020"/>
+    <rect x="53" y="89" width="13" height="15" rx="5" fill="#E05020"/>
+  </svg>
+  <div class="lang-title">AI Intern</div>
+  <div class="lang-sub" style="margin-bottom:32px">Choose your language · Choisissez votre langue · 选择语言</div>
+  <div class="lang-btns">
+    <button class="lang-btn" onclick="setLang('en')">
+      <span class="lang-flag">🇬🇧</span>
+      <div class="lang-name">English</div>
+      <div class="lang-native">English</div>
+    </button>
+    <button class="lang-btn" onclick="setLang('fr')">
+      <span class="lang-flag">🇫🇷</span>
+      <div class="lang-name">Français</div>
+      <div class="lang-native">French</div>
+    </button>
+    <button class="lang-btn" onclick="setLang('zh')">
+      <span class="lang-flag">🇨🇳</span>
+      <div class="lang-name">中文</div>
+      <div class="lang-native">简体中文</div>
+    </button>
+  </div>
+</div>
+
+<!-- ═══ INTRO SCREEN ═══ -->
+<div id="screen-intro" class="screen">
+  <div class="intro-eyebrow" id="intro-eyebrow">Unity Technologies · AI Intern</div>
+  <svg style="margin-bottom:28px" width="100" height="110" viewBox="0 0 100 110">
+    <rect x="28" y="54" width="44" height="38" rx="12" fill="#FF6B2B"/>
+    <circle cx="50" cy="40" r="22" fill="#FF6B2B"/>
+    <rect x="32" y="27" width="36" height="27" rx="8" fill="#FF8C5A"/>
+    <circle cx="41" cy="38" r="5" fill="white"/><circle cx="59" cy="38" r="5" fill="white"/>
+    <circle cx="42" cy="39" r="2.5" fill="#E05020"/><circle cx="60" cy="39" r="2.5" fill="#E05020"/>
+    <rect x="42" y="48" width="16" height="3" rx="1.5" fill="white" opacity="0.45"/>
+    <rect x="9" y="60" width="19" height="8" rx="4" fill="#FF6B2B"/>
+    <rect x="72" y="60" width="19" height="8" rx="4" fill="#FF6B2B"/>
+    <rect x="34" y="89" width="13" height="15" rx="5" fill="#E05020"/>
+    <rect x="53" y="89" width="13" height="15" rx="5" fill="#E05020"/>
+  </svg>
+  <div class="intro-title" id="intro-title">AI Intern</div>
+  <div class="intro-sub" id="intro-sub">A story about learning to work with AI</div>
+  <div class="role-q" id="role-q">Before we begin — what kind of work do you do?</div>
+  <div class="role-hint" id="role-hint">This shapes the scenarios ARIA-7 will help you with</div>
+  <div class="role-row">
+    <button class="role-btn" id="role-btn-tech" onclick="pick('tech',this)">
+      <div class="role-icon">⌨️</div>
+      <div class="role-name" id="role-name-tech">Tech</div>
+      <div class="role-desc" id="role-desc-tech">Engineering, data,<br>product development</div>
+    </button>
+    <button class="role-btn" id="role-btn-nontech" onclick="pick('nontech',this)">
+      <div class="role-icon">📼</div>
+      <div class="role-name" id="role-name-nontech">Non-Tech</div>
+      <div class="role-desc" id="role-desc-nontech">HR, finance, sales,<br>marketing, ops</div>
+    </button>
+  </div>
+  <div class="avatar-q" id="avatar-q">Now pick your look</div>
+  <div class="avatar-row">
+    <button class="avatar-btn" onclick="pickAvatar(0,this)"><div id="av-preview-0"></div><div class="avatar-name" id="av-name-0">☕ Coffee</div></button>
+    <button class="avatar-btn" onclick="pickAvatar(1,this)"><div id="av-preview-1"></div><div class="avatar-name" id="av-name-1">❄️ Outdoors</div></button>
+    <button class="avatar-btn" onclick="pickAvatar(2,this)"><div id="av-preview-2"></div><div class="avatar-name" id="av-name-2">🎨 Creative</div></button>
+  </div>
+  <button class="begin-btn" id="begin-btn" onclick="startGame()">Begin ➢</button>
+</div>
+
+<!-- ═══ GAME SCREEN ═══ -->
+<div id="screen-game" class="screen">
+  <div class="topbar">
+    <div class="topbar-logo" id="topbar-logo">AI INTERN</div>
+    <div style="display:flex;align-items:center">
+      <div class="topbar-right" id="topbar-right"></div>
+      <button class="topbar-lang" id="topbar-lang-btn" onclick="backToLang()">🌐</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="nav-col" id="nav-col"><div id="ch-nav"></div></div>
+    <div class="story-col" id="story-col"><div id="ch-active"></div></div>
+    <div class="char-col">
+      <div class="char-block char-block-top">
+        <div class="char-eyebrow" style="color:#FF6B2B">ARIA-7</div>
+        <div id="aria-svg"></div>
+        <div class="char-stage" id="aria-stage"></div>
+        <div class="stage-pips">
+          <div class="pip on"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div>
+        </div>
+      </div>
+      <div class="char-block">
+        <div class="char-eyebrow" style="color:#0066FF" id="you-label">YOU</div>
+        <div id="player-svg"></div>
+        <div class="char-stage" id="player-stage">Level 0</div>
+        <div class="stage-pips">
+          <div class="ppip on"></div><div class="ppip"></div><div class="ppip"></div><div class="ppip"></div><div class="ppip"></div><div class="ppip"></div><div class="ppip"></div>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-lbl"><span id="xp-label-text">XP</span><span id="xp-lbl">0</span></div>
+          <div class="xp-track"><div class="xp-bar" id="xp-bar"></div></div>
+        </div>
+        <div class="badge-label" id="skills-label">Skills</div>
+        <div class="skill-list" id="skill-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ END SCREEN ═══ -->
+<div id="screen-end" class="screen">
+  <div id="end-aria" style="margin-bottom:20px"></div>
+  <div class="end-title" id="end-title">Demo Complete</div>
+  <div class="end-sub" id="end-sub">ARIA-7 is just getting started.</div>
+  <div class="end-stats">
+    <div class="end-stat"><div class="end-val" id="e-xp">0</div><div class="end-lbl" id="lbl-xp">XP EARNED</div></div>
+    <div class="end-stat"><div class="end-val" id="e-ch">0</div><div class="end-lbl" id="lbl-ch">CHAPTERS DONE</div></div>
+    <div class="end-stat"><div class="end-val" id="e-sk">0</div><div class="end-lbl" id="lbl-sk">SKILLS UNLOCKED</div></div>
+  </div>
+  <div class="end-msg" id="e-msg"></div>
+  <button class="replay-btn" id="replay-btn" onclick="replayGame()">Play Again ➢</button>
+</div>
+
+<!-- ═══ ACT MODAL ═══ -->
+<div class="act-backdrop" id="act-backdrop">
+  <div class="act-modal">
+    <div class="act-modal-header">
+      <div class="act-modal-eyebrow" id="am-eyebrow">ACT 1 COMPLETE</div>
+      <div class="act-modal-title" id="am-title">First Day</div>
+      <div class="act-modal-sub" id="am-sub"></div>
+    </div>
+    <div class="act-modal-body">
+      <div class="act-modal-chars">
+        <div class="act-modal-char">
+          <div class="act-modal-char-label aria">ARIA-7</div>
+          <div class="act-modal-char-svg" id="am-aria"></div>
+          <div class="act-modal-char-sub" id="am-aria-sub"></div>
+        </div>
+        <div class="act-modal-char">
+          <div class="act-modal-char-label you" id="am-you-label">YOU</div>
+          <div class="act-modal-char-svg" id="am-player"></div>
+          <div class="act-modal-char-sub" id="am-player-sub"></div>
+        </div>
+      </div>
+      <div class="act-modal-level">
+        <div class="act-modal-level-icon">⌘️</div>
+        <div>
+          <div class="act-modal-level-title" id="am-level"></div>
+          <div class="act-modal-level-sub" id="am-xp"></div>
+        </div>
+      </div>
+      <div class="act-modal-skills-label" id="am-skills-label">Skills Unlocked This Act</div>
+      <div class="act-modal-skill-row" id="am-skills"></div>
+      <div class="act-modal-quote" id="am-quote">
+        <div class="act-modal-quote-who">ARIA-7</div>
+        <div class="act-modal-quote-text" id="am-quote-text"></div>
+      </div>
+    </div>
+    <div class="act-modal-footer">
+      <button class="act-modal-btn" id="am-btn">Continue ➢</button>
+    </div>
+  </div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
